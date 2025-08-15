@@ -1,0 +1,24 @@
+Development Process
+I started this project by setting up a Vite React app, then I added React Router so we could have multiple pages, and hooking in Bootstrap for a quick dark theme. For state, I went with the Context API + useReducer, and then connected everything to Firebase Realtime Database in test mode.
+From there, I built the basics a modal to add/edit packs, the ability to remove them, and automatic updates in Firebase. The dashboard totals everything up and shows a simple chart comparing your total purchase cost to your total current value, with a green or red fill depending on whether you’re up or down in value of your packs. Later, I added a “Sold” page so you can mark packs as sold, track the sale date and price, and also have a manual cash balance. I also added an optional image URL field so packs can have thumbnails without actually storing images in Firebase.
+
+Challenges
+One big hurdle was pricing data. At first, I wanted to use PriceCharting API, but you have to pay to get what we needed. Then I signed up for eBay’s API thinking it would be an easy swap, but it turned out to be a lot more complicated than expected with keys and figuring out endpoints way too much for this projects timeline. In the end, I scrapped live pricing and just let the user enter values manually.
+Another problem was that nothing was showing up in Firebase at first turns out the read/write rules were blocking everything. Changing them to true for demo purposes fixed it instantly. I also messed around with making the chart show both a filled area for portfolio totals and dots for individual packs, but it ended up messy and hard to read, so I went back to a single-area chart.
+
+Lessons Learned
+
+Check how hard (or expensive) an API will be before you commit to using it and planning around it.
+
+Always get the core features working before adding extra features
+
+Keep visualizations simple unless you have time to really make it better.
+
+
+Future Improvements
+
+Add a proper API connection to pull real-time prices from somewhere like eBay or TCGplayer.
+
+Let users save “snapshots” of their portfolio value over time so the chart can show actual history.
+
+Add an “Undo Sale” button so you can move a pack back from Sold to Active and fix the cash balance automatically.

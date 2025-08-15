@@ -1,0 +1,19 @@
+import "bootstrap/dist/css/bootstrap.min.css";
+import "bootstrap/dist/js/bootstrap.bundle.min.js";
+import ReactDOM from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import { CollectionProvider } from "./context/CollectionContext";
+
+import { StrictMode } from "react";
+import "./index.css";
+import App from "./App.jsx";
+
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <StrictMode>
+    <BrowserRouter>
+      <CollectionProvider>
+        <App />
+      </CollectionProvider>
+    </BrowserRouter>
+  </StrictMode>
+);
